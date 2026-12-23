@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Préstamos y Devoluciones · Inventario ULEAM</title>
+  <link rel="icon" type="image/png" href="img/logo-uleam.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+      <div class="sidebar-marca">
+        <img class="sidebar-logo" src="img/logo-uleam.png" alt="Logo ULEAM">
+        <div class="eyebrow">Proyecto de Gestión Universitaria</div>
+        <div class="titulo">Sistema de Inventario y Control de Activos</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="seccion">Gestión de Recursos</div>
+        <a class="nav-item" href="dashboard.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-item" href="catalogo.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4"/><path d="M12 11v10"/></svg>
+          Catálogo de Activos
+        </a>
+        <a class="nav-item activo" href="prestamos.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h-1a2 2 0 00-2 2v3"/><path d="M8 3H7a2 2 0 00-2 2v16h14V14"/><path d="M8 14l4 4 4-4"/></svg>
+          Préstamos
+          <span class="contador" id="nav-prestamos">0</span>
+        </a>
+        <a class="nav-item" href="catalogo.html?estado=mantenimiento">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          Mantenimiento
+          <span class="contador" id="nav-mantenimiento">0</span>
+        </a>
+        <a class="nav-item" href="usuarios.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          Usuarios
+        </a>
+        <a class="nav-item" href="configuracion.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Configuración
+        </a>
+      </nav>
+      <div class="sidebar-pie">
+        <div class="sidebar-soporte">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          Soporte Técnico Universitario
+        </div>
+        <div class="sidebar-usuario">
+          <div class="avatar">AM</div>
+          <div class="datos">
+            <div class="nombre" id="usuario-nombre">Ruber Naranjo</div>
+            <div class="rol">Administrador · FCVT</div>
+          </div>
+          <button class="salir" id="btn-salir" title="Cerrar sesión">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= CONTENIDO ================= -->
+    <div class="contenido">
+      <header class="topbar">
+        <div class="buscador-top">
+          <span class="lupa">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </span>
+          <input type="text" placeholder="Buscar equipo, código o usuario…">
+          <span class="atajo">⌘ K</span>
+        </div>
+        <div class="topbar-acciones">
+          <button class="icono-btn" id="btn-notificaciones" title="Notificaciones">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          </button>
+          <a href="#form-prestamo" class="btn btn-primario" id="btn-registrar-top">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Registrar Préstamo
+          </a>
+          <div class="topbar-usuario">
+            <div class="avatar">RN</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="pagina">
+        <div class="pagina-cabecera">
+          <h1>Préstamos y Devoluciones</h1>
+          <p>Gestiona solicitudes, entregas y devoluciones de equipos universitarios.</p>
+        </div>
+
+        <!-- Pestañas -->
+        <div class="pestanas">
+          <button class="pestana activa" data-pestana="activos">Préstamos Activos <span class="contador-pill" id="pill-activos">0</span></button>
+          <button class="pestana" data-pestana="historial">Historial de Devoluciones</button>
+        </div>
+
+        <!-- Banner + formulario -->
+        <div class="banner-accion">
+          <div>
+            <h3>¿Necesitas entregar un equipo?</h3>
+            <p>Registra un nuevo préstamo y lleva el seguimiento de cada equipo prestado.</p>
+          </div>
+          <button class="btn" id="btn-mostrar-form">＋ Registrar Nuevo Préstamo</button>
+        </div>
+
+        <form class="form-prestamo" id="form-prestamo" style="display:none" novalidate>
+          <h3>Registrar Solicitud de Préstamo</h3>
+          <p class="sub">Completa los datos para asignar un equipo.</p>
+          <div class="grid">
+            <div class="campo">
+              <label for="pre-solicitante">Estudiante / Docente</label>
+              <select id="pre-solicitante">
+                <option value="">Seleccionar por nombre o ID</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="pre-equipo">Equipo disponible</label>
+              <select id="pre-equipo">
+                <option value="">Seleccionar equipo</option>
+              </select>
+              <div style="margin-top:6px; font-size:12px; color:var(--texto-sec)">Ej. SN-2026-00428 · búsqueda por nombre o número de serie</div>
+            </div>
+            <div class="campo">
+              <label for="pre-fecha">Fecha prevista de devolución</label>
+              <input type="date" id="pre-fecha">
+            </div>
+          </div>
+          <div class="aviso-check">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
+            Solo se muestran equipos disponibles
+          </div>
+          <div class="fila-acciones">
+            <p class="nota-form">Al confirmar, el equipo cambiará a estado “Prestado” y quedará asignado al solicitante.</p>
+            <button type="button" class="btn btn-primario btn-lg" id="btn-confirmar-prestamo">Confirmar Préstamo</button>
+          </div>
+        </form>
+
+        <!-- Pestaña: activos -->
+        <section id="pestana-activos">
+          <div class="tarjeta">
+            <div class="tarjeta-cabecera">
+              <div>
+                <h2>Préstamos activos <span class="contador-pill" id="pill-activos-2">0</span></h2>
+                <div class="sub">Equipos asignados actualmente</div>
+              </div>
+            </div>
+            <div class="tabla-wrap">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Solicitante</th>
+                    <th>Equipo</th>
+                    <th>Salida</th>
+                    <th>Vence</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-activos"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pestaña: historial -->
+        <section id="pestana-historial" style="display:none">
+          <div class="tarjeta">
+            <div class="tarjeta-cabecera">
+              <div>
+                <h2>Historial de devoluciones</h2>
+                <div class="sub">Equipos ya devueltos y su estado al recibir</div>
+              </div>
+            </div>
+            <div class="tabla-wrap">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Solicitante</th>
+                    <th>Equipo</th>
+                    <th>Salida</th>
+                    <th>Devuelto</th>
+                    <th>Estado al recibir</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-historial"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: CONFIRMAR PRÉSTAMO ============ -->
+  <div class="modal" id="modal-confirmar-prestamo">
+    <div class="modal-caja estrecho">
+      <div class="modal-cabecera">
+        <div>
+          <div class="eyebrow">Préstamos · Confirmar</div>
+          <h3>Confirmar préstamo</h3>
+          <div class="sub">Verifica los datos antes de asignar el equipo.</div>
+        </div>
+        <button class="modal-cerrar" data-cerrar>&times;</button>
+      </div>
+      <div class="modal-cuerpo">
+        <div class="campo">
+          <div class="etiqueta" style="font-size:10px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:var(--texto-sec); margin-bottom:4px">Solicitante</div>
+          <div id="cfm-solicitante" style="font-weight:600"></div>
+        </div>
+        <div class="campo">
+          <label>Equipo</label>
+          <div id="cfm-equipo" style="font-weight:600"></div>
+        </div>
+        <div class="campo">
+          <label>Número de serie</label>
+          <div id="cfm-serie" style="font-weight:600"></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px">
+          <div class="campo">
+            <label>Fecha de salida</label>
+            <div id="cfm-salida" style="font-weight:600"></div>
+          </div>
+          <div class="campo">
+            <label>Devolución prevista</label>
+            <div id="cfm-devolucion" style="font-weight:600"></div>
+          </div>
+        </div>
+        <p class="nota-form">El equipo cambiará a estado “Prestado” y quedará asignado al solicitante.</p>
+      </div>
+      <div class="modal-pie">
+        <button class="btn btn-secundario" data-cerrar>Volver</button>
+        <button class="btn btn-primario" id="btn-guardar-prestamo">Confirmar préstamo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: PRÉSTAMO REGISTRADO (éxito) ============ -->
+  <div class="modal" id="modal-prestamo-ok">
+    <div class="modal-caja estrecho">
+      <div class="modal-cuerpo texto-exito" style="padding-top:32px">
+        <div class="modal-aviso-icono verde-exito">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
+        </div>
+        <h3 style="margin-top:16px">Préstamo registrado</h3>
+        <p>El equipo quedó asignado correctamente.</p>
+        <div class="resumen" id="ok-prestamo-resumen"></div>
+        <div style="margin-top:24px">
+          <button class="btn btn-primario btn-block" data-cerrar>Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: REGISTRAR DEVOLUCIÓN ============ -->
+  <div class="modal" id="modal-devolucion">
+    <div class="modal-caja estrecho">
+      <div class="modal-cabecera">
+        <div>
+          <div class="eyebrow">Préstamos · Devolución</div>
+          <h3>Registrar devolución</h3>
+          <div class="sub">Confirma la recepción y el estado del equipo.</div>
+        </div>
+        <button class="modal-cerrar" data-cerrar>&times;</button>
+      </div>
+      <div class="modal-cuerpo">
+        <div class="campo">
+          <label>Equipo</label>
+          <div id="dev-equipo" style="font-weight:600"></div>
+          <div id="dev-solicitante" style="font-size:13px; color:var(--texto-sec); margin-top:2px"></div>
+        </div>
+        <div class="campo">
+          <label>Estado al recibir</label>
+          <div class="opciones-radio">
+            <label><input type="radio" name="dev-estado" value="bueno" checked> Buen estado</label>
+            <label><input type="radio" name="dev-estado" value="mantenimiento"> Requiere mantenimiento</label>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="dev-obs">Observaciones</label>
+          <textarea id="dev-obs" placeholder="Ej. Sin daños visibles · accesorios completos"></textarea>
+        </div>
+        <div class="campo">
+          <label>Fecha de devolución</label>
+          <div id="dev-fecha" style="font-weight:600"></div>
+        </div>
+        <p class="nota-form">Al confirmar, el préstamo pasará al historial y el equipo volverá a estar disponible (o quedará marcado para mantenimiento).</p>
+      </div>
+      <div class="modal-pie">
+        <button class="btn btn-secundario" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" id="btn-guardar-devolucion">Registrar devolución</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: DEVOLUCIÓN REGISTRADA (éxito) ============ -->
+  <div class="modal" id="modal-devolucion-ok">
+    <div class="modal-caja estrecho">
+      <div class="modal-cuerpo texto-exito" style="padding-top:32px">
+        <div class="modal-aviso-icono verde-exito">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
+        </div>
+        <h3 style="margin-top:16px">Devolución registrada</h3>
+        <p>La recepción del equipo se guardó correctamente.</p>
+        <div class="resumen" id="ok-devolucion-resumen"></div>
+        <div style="margin-top:24px">
+          <button class="btn btn-primario btn-block" id="btn-volver-prestamos">Volver a préstamos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/prestamos.js"></script>
+</body>
+</html>

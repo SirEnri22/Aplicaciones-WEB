@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión · Inventario ULEAM</title>
+  <link rel="icon" type="image/png" href="img/logo-uleam.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="auth-pagina">
+    <!-- Panel izquierdo: marca institucional -->
+    <aside class="auth-marca">
+      <div class="auth-marca-logo">
+        <span class="ico-marca">
+          <img src="img/logo-uleam.png" alt="Logo ULEAM">
+        </span>
+        ULEAM · FCVT
+      </div>
+      <div>
+        <h1>Sistema de Gestión de Inventario de Equipos Electrónicos</h1>
+        <p>Patrimonio y recursos tecnológicos de la Facultad FCVT</p>
+        <p style="margin-top:8px">Control centralizado. Información protegida.</p>
+        <span class="marca-tag">Portal institucional</span>
+      </div>
+      <div class="auth-marca-pie">Soporte Técnico Universitario • Términos de Uso</div>
+    </aside>
+
+    <!-- Panel derecho: formulario -->
+    <main class="auth-panel">
+      <div class="auth-tarjeta">
+        <h2>Iniciar Sesión</h2>
+        <p class="auth-sub">Ingresa con tu cuenta institucional</p>
+
+        <form id="form-login" novalidate>
+          <div class="campo">
+            <label for="correo">Correo institucional</label>
+            <input type="email" id="correo" name="correo" placeholder="usuario@universidad.edu">
+          </div>
+          <div class="campo">
+            <label for="clave">Contraseña</label>
+            <input type="password" id="clave" name="clave" placeholder="Ingresa tu contraseña">
+          </div>
+          <div class="auth-fila-superior">
+            <label class="auth-check">
+              <input type="checkbox" id="recordarme"> Recordarme
+            </label>
+            <a href="recuperar.html">¿Olvidaste tu contraseña?</a>
+          </div>
+          <button type="submit" class="btn btn-primario btn-block btn-lg">Ingresar al Sistema</button>
+        </form>
+
+        <p class="auth-exclusivo">Acceso exclusivo para personal autorizado</p>
+        <p class="pie">Soporte Técnico Universitario • Términos de Uso</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Protege claves heredadas en claro (datos de versiones previas)
+    Auth.migrarClaves();
+
+    // Si ya hay sesión, entrar directo al dashboard
+    if (Auth.getSession()) window.location.href = 'dashboard.html';
+
+    document.getElementById('form-login').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const correo = document.getElementById('correo').value.trim();
+      const clave = document.getElementById('clave').value;
+      const recordarme = document.getElementById('recordarme').checked;
+
+      // Validaciones básicas
+      if (!correo || !clave) {
+        alert('Completa todos los campos para continuar.');
+        return;
+      }
+      if (correo.indexOf('@') === -1) {
+        alert('Ingresa un correo institucional válido.');
+        return;
+      }
+
+      const resultado = await Auth.login(correo, clave, recordarme);
+      if (!resultado.ok) {
+        alert(resultado.error);
+        return;
+      }
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>

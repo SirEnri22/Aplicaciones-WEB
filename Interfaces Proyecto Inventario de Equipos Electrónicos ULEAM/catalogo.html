@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Activos · Inventario ULEAM</title>
+  <link rel="icon" type="image/png" href="img/logo-uleam.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+      <div class="sidebar-marca">
+        <img class="sidebar-logo" src="img/logo-uleam.png" alt="Logo ULEAM">
+        <div class="eyebrow">Proyecto de Gestión Universitaria</div>
+        <div class="titulo">Sistema de Inventario y Control de Activos</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="seccion">Gestión de Recursos</div>
+        <a class="nav-item" href="dashboard.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-item activo" href="catalogo.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4"/><path d="M12 11v10"/></svg>
+          Catálogo de Activos
+        </a>
+        <a class="nav-item" href="prestamos.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h-1a2 2 0 00-2 2v3"/><path d="M8 3H7a2 2 0 00-2 2v16h14V14"/><path d="M8 14l4 4 4-4"/></svg>
+          Préstamos
+          <span class="contador" id="nav-prestamos">0</span>
+        </a>
+        <a class="nav-item" href="catalogo.html?estado=mantenimiento">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          Mantenimiento
+          <span class="contador" id="nav-mantenimiento">0</span>
+        </a>
+        <a class="nav-item" href="usuarios.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          Usuarios
+        </a>
+        <a class="nav-item" href="configuracion.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Configuración
+        </a>
+      </nav>
+      <div class="sidebar-pie">
+        <div class="sidebar-soporte">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          Soporte Técnico Universitario
+        </div>
+        <div class="sidebar-usuario">
+          <div class="avatar">AM</div>
+          <div class="datos">
+            <div class="nombre" id="usuario-nombre">Ruber Naranjo</div>
+            <div class="rol">Administrador · FCVT</div>
+          </div>
+          <button class="salir" id="btn-salir" title="Cerrar sesión">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= CONTENIDO ================= -->
+    <div class="contenido">
+      <header class="topbar">
+        <div class="buscador-top">
+          <span class="lupa">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </span>
+          <input type="text" placeholder="Buscar equipo, código o usuario…">
+          <span class="atajo">⌘ K</span>
+        </div>
+        <div class="topbar-acciones">
+          <button class="icono-btn" id="btn-notificaciones" title="Notificaciones">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          </button>
+          <a href="prestamos.html" class="btn btn-primario">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Registrar Préstamo
+          </a>
+          <div class="topbar-usuario">
+            <div class="avatar">RN</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="pagina">
+        <div class="pagina-cabecera">
+          <div class="fila">
+            <div>
+              <h1>Catálogo de Equipos Electrónicos</h1>
+              <p>Gestión y control de inventario de laboratorio</p>
+            </div>
+            <div style="display:flex; gap:10px">
+              <button class="btn btn-secundario" id="btn-exportar">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+                Exportar
+              </button>
+              <button class="btn btn-primario" id="btn-nuevo">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                Nuevo Equipo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de búsqueda y filtros -->
+        <div class="toolbar">
+          <div class="buscador-campo">
+            <span class="lupa">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </span>
+            <input type="text" id="filtro-busqueda" placeholder="Buscar por código, serie o nombre...">
+          </div>
+          <div class="filtro">
+            <select id="filtro-categoria">
+              <option value="">Todas las categorías</option>
+            </select>
+          </div>
+          <div class="filtro">
+            <select id="filtro-ubicacion">
+              <option value="">Todas las ubicaciones</option>
+            </select>
+          </div>
+          <div class="filtro">
+            <select id="filtro-estado">
+              <option value="">Todos los estados</option>
+              <option value="disponible">Disponible</option>
+              <option value="prestado">Prestado</option>
+              <option value="mantenimiento">Mantenimiento</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="contador-registros"><strong id="contador">0</strong> equipos registrados</div>
+
+        <!-- Tabla del catálogo -->
+        <section class="tarjeta">
+          <div class="tabla-wrap">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th class="col-check"><input type="checkbox" id="check-todos"></th>
+                  <th>Código Activo</th>
+                  <th>Nombre del Equipo</th>
+                  <th>Categoría</th>
+                  <th>Estado</th>
+                  <th>Ubicación</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-equipos"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Barra de selección masiva -->
+  <div class="barra-sesion" id="barra-sesion">
+    <span id="seleccion-texto">0 equipos seleccionados</span>
+    <div style="display:flex; gap:8px">
+      <button class="btn btn-secundario" id="btn-limpiar-sesion">Limpiar</button>
+      <button class="btn btn-primario" id="btn-accion-masiva">Aplicar acción</button>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: DETALLE DEL ACTIVO ============ -->
+  <div class="modal" id="modal-detalle">
+    <div class="modal-caja">
+      <div class="modal-cabecera">
+        <div>
+          <div class="eyebrow">Catálogo · Detalle</div>
+          <h3 id="detalle-nombre">Equipo</h3>
+          <div class="sub" id="detalle-serie"></div>
+        </div>
+        <button class="modal-cerrar" data-cerrar>&times;</button>
+      </div>
+      <div class="modal-cuerpo">
+        <div class="detalle-grid" id="detalle-grid"></div>
+      </div>
+      <div class="modal-pie">
+        <button class="btn btn-secundario" data-cerrar>Cerrar</button>
+        <button class="btn btn-primario" id="detalle-editar">Editar equipo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: AGREGAR ACTIVO ============ -->
+  <div class="modal" id="modal-agregar">
+    <div class="modal-caja ancho">
+      <div class="modal-cabecera">
+        <div>
+          <div class="eyebrow">Nuevo registro</div>
+          <h3>Agregar Activo al Inventario</h3>
+          <div class="sub">Completa la información para registrar un equipo electrónico.</div>
+        </div>
+        <button class="modal-cerrar" data-cerrar>&times;</button>
+      </div>
+      <div class="modal-cuerpo">
+        <form id="form-agregar" novalidate>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 18px">
+            <div class="campo">
+              <label for="agg-codigo">Código de Activo</label>
+              <input type="text" id="agg-codigo" placeholder="ACT-2026-00428">
+            </div>
+            <div class="campo">
+              <label for="agg-serie">Número de Serie</label>
+              <input type="text" id="agg-serie" placeholder="Ingresa el número de serie">
+            </div>
+            <div class="campo">
+              <label for="agg-nombre">Nombre / Modelo del Equipo</label>
+              <input type="text" id="agg-nombre" placeholder="Ej. Laptop Dell Latitude 5440">
+            </div>
+            <div class="campo">
+              <label for="agg-categoria">Categoría</label>
+              <select id="agg-categoria">
+                <option value="">Seleccionar categoría</option>
+                <option>Laptops</option>
+                <option>Proyectores</option>
+                <option>Instrumentación</option>
+                <option>Robótica</option>
+                <option>Cámaras</option>
+                <option>Impresoras</option>
+                <option>Monitores</option>
+                <option>Tablets</option>
+                <option>Accesorios</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="agg-ubicacion">Ubicación / Laboratorio</label>
+              <select id="agg-ubicacion">
+                <option value="">Seleccionar ubicación</option>
+                <option>Lab 101</option>
+                <option>Lab 202</option>
+                <option>Lab Electrónica</option>
+                <option>Lab Mecatrónica</option>
+                <option>Lab Multimedia</option>
+                <option>Almacén</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label>Estado Inicial</label>
+              <div class="opciones-radio">
+                <label><input type="radio" name="agg-estado" value="disponible" checked> Disponible</label>
+                <label><input type="radio" name="agg-estado" value="mantenimiento"> Mantenimiento</label>
+              </div>
+            </div>
+          </div>
+          <div class="campo">
+            <label>Fotografía o Ficha Técnica del Equipo</label>
+            <div class="zona-archivo" id="zona-archivo-agg">
+              <div class="icono">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+              </div>
+              Arrastra tu archivo aquí o selecciona desde tu dispositivo
+              <div class="ayuda">JPG, PNG o PDF · Máximo 10 MB</div>
+            </div>
+            <input type="file" id="archivo-agg" accept=".jpg,.jpeg,.png,.pdf" style="display:none">
+          </div>
+        </form>
+      </div>
+      <div class="modal-pie">
+        <button class="btn btn-secundario" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" id="btn-guardar-agregar">Guardar Equipo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: EDITAR ACTIVO ============ -->
+  <div class="modal" id="modal-editar">
+    <div class="modal-caja ancho">
+      <div class="modal-cabecera">
+        <div>
+          <div class="eyebrow">Catálogo · Editar</div>
+          <h3>Editar equipo</h3>
+          <div class="sub">Actualiza los datos registrados del activo.</div>
+        </div>
+        <button class="modal-cerrar" data-cerrar>&times;</button>
+      </div>
+      <div class="modal-cuerpo">
+        <form id="form-editar" novalidate>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 18px">
+            <div class="campo">
+              <label>Código de Activo</label>
+              <input type="text" id="edt-codigo" readonly style="background:var(--slate-50); font-weight:700">
+            </div>
+            <div class="campo">
+              <label for="edt-serie">Número de serie</label>
+              <input type="text" id="edt-serie">
+            </div>
+            <div class="campo">
+              <label for="edt-nombre">Nombre / Modelo</label>
+              <input type="text" id="edt-nombre">
+            </div>
+            <div class="campo">
+              <label for="edt-categoria">Categoría</label>
+              <select id="edt-categoria">
+                <option>Laptops</option>
+                <option>Proyectores</option>
+                <option>Instrumentación</option>
+                <option>Robótica</option>
+                <option>Cámaras</option>
+                <option>Impresoras</option>
+                <option>Monitores</option>
+                <option>Tablets</option>
+                <option>Accesorios</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="edt-ubicacion">Ubicación / Laboratorio</label>
+              <select id="edt-ubicacion">
+                <option>Lab 101</option>
+                <option>Lab 202</option>
+                <option>Lab Electrónica</option>
+                <option>Lab Mecatrónica</option>
+                <option>Lab Multimedia</option>
+                <option>Almacén</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label>Estado</label>
+              <div class="opciones-radio">
+                <label><input type="radio" name="edt-estado" value="disponible"> Disponible</label>
+                <label><input type="radio" name="edt-estado" value="mantenimiento"> Mantenimiento</label>
+              </div>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="edt-obs">Observaciones</label>
+            <textarea id="edt-obs" placeholder="Ej. Equipo en buen estado · cargador incluido"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-pie">
+        <button class="btn btn-secundario" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" id="btn-guardar-editar">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: ELIMINAR ACTIVO ============ -->
+  <div class="modal" id="modal-eliminar">
+    <div class="modal-caja estrecho">
+      <div class="modal-cabecera">
+        <div>
+          <div class="eyebrow">Catálogo · Confirmar acción</div>
+          <h3>¿Eliminar este activo?</h3>
+          <div class="sub">Esta acción quitará el equipo del inventario.</div>
+        </div>
+        <button class="modal-cerrar" data-cerrar>&times;</button>
+      </div>
+      <div class="modal-cuerpo">
+        <div class="modal-aviso-icono rojo">!</div>
+        <div class="modal-resumen" style="text-align:center">
+          <div class="nombre" id="elim-nombre"></div>
+          <div class="detalle" id="elim-detalle"></div>
+        </div>
+        <p class="modal-texto-rojo" style="text-align:center">No se podrá prestar mientras esté eliminado. Si el equipo ya tiene un préstamo activo, primero registra su devolución.</p>
+      </div>
+      <div class="modal-pie">
+        <button class="btn btn-secundario" data-cerrar>Conservar activo</button>
+        <button class="btn btn-peligro" id="btn-confirmar-eliminar">Eliminar activo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: ACCIÓN MASIVA ============ -->
+  <div class="modal" id="modal-masiva">
+    <div class="modal-caja estrecho">
+      <div class="modal-cabecera">
+        <div>
+          <div class="eyebrow">Selección de activos · Acción masiva</div>
+          <h3>Aplicar cambio a equipos</h3>
+          <div class="sub">La acción se aplicará a los activos seleccionados.</div>
+        </div>
+        <button class="modal-cerrar" data-cerrar>&times;</button>
+      </div>
+      <div class="modal-cuerpo">
+        <div class="modal-resumen">
+          <div class="nombre" id="masiva-cantidad">0 equipos seleccionados</div>
+        </div>
+        <div class="campo">
+          <label>Acción</label>
+          <select id="masiva-accion">
+            <option value="ubicacion">Cambiar ubicación</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="masiva-ubicacion">Nueva ubicación</label>
+          <select id="masiva-ubicacion">
+            <option value="">Seleccionar laboratorio</option>
+            <option>Lab 101</option>
+            <option>Lab 202</option>
+            <option>Lab Electrónica</option>
+            <option>Lab Mecatrónica</option>
+            <option>Lab Multimedia</option>
+            <option>Almacén</option>
+          </select>
+        </div>
+        <p class="nota-form" id="masiva-nota">La ubicación actual de los equipos será reemplazada.</p>
+      </div>
+      <div class="modal-pie">
+        <button class="btn btn-secundario" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" id="btn-aplicar-masiva">Aplicar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

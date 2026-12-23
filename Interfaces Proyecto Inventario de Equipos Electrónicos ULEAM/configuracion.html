@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración · Inventario ULEAM</title>
+  <link rel="icon" type="image/png" href="img/logo-uleam.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+      <div class="sidebar-marca">
+        <img class="sidebar-logo" src="img/logo-uleam.png" alt="Logo ULEAM">
+        <div class="eyebrow">Proyecto de Gestión Universitaria</div>
+        <div class="titulo">Sistema de Inventario y Control de Activos</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="seccion">Gestión de Recursos</div>
+        <a class="nav-item" href="dashboard.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-item" href="catalogo.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4"/><path d="M12 11v10"/></svg>
+          Catálogo de Activos
+        </a>
+        <a class="nav-item" href="prestamos.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h-1a2 2 0 00-2 2v3"/><path d="M8 3H7a2 2 0 00-2 2v16h14V14"/><path d="M8 14l4 4 4-4"/></svg>
+          Préstamos
+          <span class="contador" id="nav-prestamos">0</span>
+        </a>
+        <a class="nav-item" href="catalogo.html?estado=mantenimiento">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          Mantenimiento
+          <span class="contador" id="nav-mantenimiento">0</span>
+        </a>
+        <a class="nav-item" href="usuarios.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          Usuarios
+        </a>
+        <a class="nav-item activo" href="configuracion.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Configuración
+        </a>
+      </nav>
+      <div class="sidebar-pie">
+        <div class="sidebar-soporte">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          Soporte Técnico Universitario
+        </div>
+        <div class="sidebar-usuario">
+          <div class="avatar" id="usuario-avatar">RN</div>
+          <div class="datos">
+            <div class="nombre" id="usuario-nombre">Ruber Naranjo</div>
+            <div class="rol">Administrador · FCVT</div>
+          </div>
+          <button class="salir" id="btn-salir" title="Cerrar sesión">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= CONTENIDO ================= -->
+    <div class="contenido">
+      <header class="topbar">
+        <div class="buscador-top">
+          <span class="lupa">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </span>
+          <input type="text" placeholder="Buscar equipo, código o usuario…">
+          <span class="atajo">⌘ K</span>
+        </div>
+        <div class="topbar-acciones">
+          <button class="icono-btn" id="btn-notificaciones" title="Notificaciones">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          </button>
+          <a href="prestamos.html" class="btn btn-primario">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Registrar Préstamo
+          </a>
+          <div class="topbar-usuario">
+            <div class="avatar" id="topbar-avatar">RN</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="pagina" style="max-width:900px">
+        <div class="pagina-cabecera">
+          <h1>Configuración</h1>
+          <p>Administra tu perfil y el entorno del sistema de inventario.</p>
+        </div>
+
+        <!-- Perfil -->
+        <section class="tarjeta" style="margin-bottom:20px">
+          <div class="tarjeta-cabecera">
+            <div>
+              <h2>Mi perfil</h2>
+              <div class="sub">Actualiza tu nombre y contraseña de acceso</div>
+            </div>
+          </div>
+          <div style="padding:24px">
+            <h3 style="font-size:14px; font-weight:700; margin-bottom:14px">Datos personales</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 18px">
+              <div class="campo">
+                <label for="cfg-nombre">Nombre completo</label>
+                <input type="text" id="cfg-nombre">
+              </div>
+              <div class="campo">
+                <label for="cfg-correo">Correo institucional</label>
+                <input type="email" id="cfg-correo" readonly style="background:var(--slate-50); color:var(--texto-sec)">
+              </div>
+            </div>
+            <button class="btn btn-primario" id="btn-guardar-perfil">Guardar cambios</button>
+
+            <hr style="border:none; border-top:1px solid var(--borde); margin:24px 0">
+
+            <h3 style="font-size:14px; font-weight:700; margin-bottom:4px">Cambiar contraseña</h3>
+            <p style="font-size:12px; color:var(--texto-sec); margin-bottom:14px">Escribe tu contraseña actual y la nueva.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 18px">
+              <div class="campo">
+                <label for="cfg-clave-actual">Contraseña actual</label>
+                <input type="password" id="cfg-clave-actual" placeholder="••••••">
+              </div>
+              <div class="campo">
+                <label for="cfg-clave-nueva">Nueva contraseña</label>
+                <input type="password" id="cfg-clave-nueva" placeholder="••••••">
+              </div>
+              <div class="campo">
+                <label for="cfg-clave-confirmar">Confirmar nueva</label>
+                <input type="password" id="cfg-clave-confirmar" placeholder="••••••">
+              </div>
+            </div>
+            <button class="btn btn-secundario" id="btn-guardar-clave">Actualizar contraseña</button>
+          </div>
+        </section>
+
+        <!-- Restablecer datos -->
+        <section class="tarjeta" style="margin-bottom:20px">
+          <div class="tarjeta-cabecera">
+            <div>
+              <h2>Datos de demostración</h2>
+              <div class="sub">Útil para reiniciar la presentación en clase</div>
+            </div>
+          </div>
+          <div style="padding:24px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap">
+            <div>
+              <div style="font-weight:600; margin-bottom:4px">Restablecer datos de demostración</div>
+              <p style="font-size:13px; color:var(--texto-sec); max-width:460px">Se borrarán los equipos, préstamos, usuarios y solicitantes, y volverán los datos de ejemplo. También cerrará tu sesión.</p>
+            </div>
+            <button class="btn btn-peligro" id="btn-reset">Restablecer todo</button>
+          </div>
+        </section>
+
+        <!-- Acerca de -->
+        <section class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <div>
+              <h2>Acerca del sistema</h2>
+            </div>
+          </div>
+          <div style="padding:24px; display:grid; grid-template-columns:1fr 1fr; gap:16px">
+            <div class="detalle-item">
+              <div class="etiqueta">Sistema</div>
+              <div class="valor">Inventario de Equipos Electrónicos</div>
+            </div>
+            <div class="detalle-item">
+              <div class="etiqueta">Facultad</div>
+              <div class="valor">FCVT · ULEAM</div>
+            </div>
+            <div class="detalle-item">
+              <div class="etiqueta">Versión</div>
+              <div class="valor">1.0.0 (demo)</div>
+            </div>
+            <div class="detalle-item">
+              <div class="etiqueta">Materia</div>
+              <div class="valor">Aplicaciones para el Cliente Web</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/configuracion.js"></script>
+</body>
+</html>

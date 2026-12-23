@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar contraseña · Inventario ULEAM</title>
+  <link rel="icon" type="image/png" href="img/logo-uleam.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="auth-pagina">
+    <!-- Panel izquierdo: marca institucional -->
+    <aside class="auth-marca">
+      <div class="auth-marca-logo">
+        <span class="ico-marca">
+          <img src="img/logo-uleam.png" alt="Logo ULEAM">
+        </span>
+        ULEAM · FCVT
+      </div>
+      <div>
+        <h1>Sistema de Gestión de Inventario de Equipos Electrónicos</h1>
+        <p>Patrimonio y recursos tecnológicos de la Facultad FCVT</p>
+        <p style="margin-top:8px">Control centralizado. Información protegida.</p>
+        <span class="marca-tag">Portal institucional</span>
+      </div>
+      <div class="auth-marca-pie">Soporte Técnico Universitario • Términos de Uso</div>
+    </aside>
+
+    <main class="auth-panel">
+      <!-- Paso 1: solicitud de recuperación -->
+      <div class="auth-tarjeta" id="estado-solicitud">
+        <h2>Recuperar contraseña</h2>
+        <p class="auth-sub">Te enviaremos un código de verificación a tu correo</p>
+
+        <form id="form-recuperar" novalidate>
+          <div class="campo">
+            <label for="correo">Correo institucional</label>
+            <input type="email" id="correo" placeholder="usuario@universidad.edu">
+          </div>
+          <button type="submit" class="btn btn-primario btn-block btn-lg">Enviar código de recuperación</button>
+        </form>
+
+        <p class="pie"><a href="index.html">Volver a iniciar sesión</a></p>
+        <p class="pie">Soporte Técnico Universitario • Términos de Uso</p>
+      </div>
+
+      <!-- Paso 2: código y nueva contraseña -->
+      <div class="auth-tarjeta" id="estado-verificacion" style="display:none">
+        <h2>Verificar código</h2>
+        <p class="auth-sub">Ingresa el código recibido y define tu nueva contraseña</p>
+
+        <div class="campo" style="background:var(--fondo); border:1px solid var(--borde); border-radius:10px; text-align:center; padding:12px; margin-bottom:14px">
+          <div style="font-size:11px; color:var(--texto-sec); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px">Simulación · código enviado a tu correo</div>
+          <div id="codigo-simulado" style="font-size:28px; font-weight:700; letter-spacing:8px; color:var(--verde)"></div>
+        </div>
+
+        <form id="form-verificar" novalidate>
+          <div class="campo">
+            <label for="codigo">Código de verificación</label>
+            <input type="text" id="codigo" inputmode="numeric" maxlength="6" placeholder="Ingresa los 6 dígitos">
+          </div>
+          <div class="campo">
+            <label for="clave-nueva">Nueva contraseña</label>
+            <input type="password" id="clave-nueva" placeholder="Mínimo 6 caracteres">
+          </div>
+          <div class="campo">
+            <label for="clave-confirmar">Confirmar nueva contraseña</label>
+            <input type="password" id="clave-confirmar" placeholder="Repite la nueva contraseña">
+          </div>
+          <button type="submit" class="btn btn-primario btn-block btn-lg">Restablecer contraseña</button>
+        </form>
+
+        <p class="pie"><a href="#" id="btn-reenviar">Reenviar código</a> · <a href="index.html">Cancelar</a></p>
+        <p class="pie">Soporte Técnico Universitario • Términos de Uso</p>
+      </div>
+
+      <!-- Paso 3: confirmación final -->
+      <div class="auth-tarjeta" id="estado-confirmacion" style="display:none">
+        <div style="text-align:center">
+          <div class="modal-aviso-icono verde" style="margin: 0 auto 18px">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
+          </div>
+          <h2>Contraseña restablecida</h2>
+          <p class="auth-sub" style="margin-top:8px">Tu contraseña fue actualizada correctamente. Ya puedes iniciar sesión.</p>
+          <a href="index.html" class="btn btn-primario btn-block btn-lg" style="margin-top:12px">Ir al inicio de sesión</a>
+        </div>
+        <p class="pie">Soporte Técnico Universitario • Términos de Uso</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Protege claves heredadas en claro (datos de versiones previas)
+    Auth.migrarClaves();
+
+    const KEY_RESET = 'inv_reset';
+    const MINUTOS_EXPIRA = 10;
+    let correoPendiente = null;
+
+    function generarCodigo() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    function enviarCodigo(correo) {
+      const codigo = generarCodigo();
+      localStorage.setItem(KEY_RESET, JSON.stringify({
+        correo: correo,
+        codigo: codigo,
+        expira: Date.now() + MINUTOS_EXPIRA * 60 * 1000
+      }));
+      document.getElementById('codigo-simulado').textContent = codigo;
+    }
+
+    function irAPaso(nro) {
+      document.getElementById('estado-solicitud').style.display = nro === 1 ? 'block' : 'none';
+      document.getElementById('estado-verificacion').style.display = nro === 2 ? 'block' : 'none';
+      document.getElementById('estado-confirmacion').style.display = nro === 3 ? 'block' : 'none';
+    }
+
+    // Paso 1: solicitar código
+    document.getElementById('form-recuperar').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const correo = document.getElementById('correo').value.trim();
+
+      if (!correo || correo.indexOf('@') === -1) {
+        alert('Ingresa un correo institucional válido.');
+        return;
+      }
+      const usuario = Store.getUsuarioByCorreo(correo);
+      if (!usuario) {
+        alert('No existe una cuenta con ese correo institucional.');
+        return;
+      }
+
+      correoPendiente = correo;
+      enviarCodigo(correo);
+      irAPaso(2);
+    });
+
+    // Reenviar código (simulado)
+    document.getElementById('btn-reenviar').addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!correoPendiente) return;
+      enviarCodigo(correoPendiente);
+      alert('Se generó un nuevo código de verificación.');
+    });
+
+    // Paso 2: verificar código y restablecer
+    document.getElementById('form-verificar').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const codigo = document.getElementById('codigo').value.trim();
+      const nueva = document.getElementById('clave-nueva').value;
+      const confirmar = document.getElementById('clave-confirmar').value;
+
+      const guardado = JSON.parse(localStorage.getItem(KEY_RESET) || 'null');
+      if (!guardado || guardado.correo !== correoPendiente) {
+        alert('La solicitud expiró. Solicita un código nuevo.');
+        localStorage.removeItem(KEY_RESET);
+        irAPaso(1);
+        return;
+      }
+      if (Date.now() > guardado.expira) {
+        alert('El código expiró. Solicita uno nuevo.');
+        localStorage.removeItem(KEY_RESET);
+        irAPaso(1);
+        return;
+      }
+      if (!codigo) {
+        alert('Ingresa el código de verificación.');
+        return;
+      }
+      if (codigo !== guardado.codigo) {
+        alert('El código ingresado no es correcto.');
+        return;
+      }
+      if (!nueva || !confirmar) {
+        alert('Completa los campos de contraseña.');
+        return;
+      }
+      if (nueva.length < 6) {
+        alert('La nueva contraseña debe tener al menos 6 caracteres.');
+        return;
+      }
+      if (nueva !== confirmar) {
+        alert('La confirmación no coincide con la nueva contraseña.');
+        return;
+      }
+
+      const usuario = Store.getUsuarioByCorreo(correoPendiente);
+      if (!usuario) {
+        alert('No se encontró la cuenta de usuario.');
+        return;
+      }
+      const sal = Auth.generarSal();
+      Store.updateUsuario(usuario.id, { sal: sal, hashClave: await Auth.hashearClave(nueva, sal), clave: undefined });
+      localStorage.removeItem(KEY_RESET);
+      irAPaso(3);
+    });
+  </script>
+</body>
+</html>
